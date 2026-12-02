@@ -1,0 +1,254 @@
+:root {
+  --bg: #F3F5F7;
+  --surface: #FFFFFF;
+  --ink: #14213D;
+  --muted: #5B6675;
+  --line: #D5DBE2;
+  --accent: #1F7A5C;
+  --accent-soft: #DDEFE8;
+  --on-accent: #FFFFFF;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme:dark) {
+  :root {
+    --bg: #0E1520;
+    --surface: #162131;
+    --ink: #E7ECF2;
+    --muted: #9AA7B6;
+    --line: #26354A;
+    --accent: #5FC9A4;
+    --accent-soft: #1B3A33;
+    --on-accent: #0E1520;
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box
+}
+
+html {
+  scroll-behavior: smooth
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.75;
+  font-size: 16px
+}
+
+a {
+  color: inherit
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px
+}
+
+/* 個人資訊 */
+.hero {
+  padding: 56px 0 40px
+}
+
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 40px;
+  align-items: center
+}
+
+.photo {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  transition: transform .3s ease
+}
+
+.photo:hover {
+  transform: rotate(-4deg) scale(1.04)
+}
+
+.hello {
+  margin: 0;
+  color: var(--muted)
+}
+
+h1 {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(40px, 8vw, 72px);
+  line-height: 1.15;
+  margin: 0 0 8px;
+  letter-spacing: .04em
+}
+
+.role {
+  margin: 0 0 20px;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: clamp(17px, 3vw, 22px)
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px
+}
+
+.chip {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  text-decoration: none;
+  font-size: 15px;
+  transition: transform .2s, background .2s, border-color .2s
+}
+
+.chip:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  background: var(--accent-soft)
+}
+
+.chip.main {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  font-weight: 700
+}
+
+.chip.main:hover {
+  background: var(--accent);
+  filter: brightness(1.1)
+}
+
+/* 導覽列 */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line)
+}
+
+.topbar ul {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  margin: 0 auto;
+  padding: 8px 24px;
+  max-width: 960px;
+  overflow-x: auto
+}
+
+.topbar a {
+  display: block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s, color .2s
+}
+
+.topbar a:hover {
+  background: var(--accent);
+  color: var(--on-accent)
+}
+
+/* 區塊 */
+section {
+  padding: 64px 0;
+  scroll-margin-top: 48px;
+  border-bottom: 1px solid var(--line)
+}
+
+section:last-of-type {
+  border-bottom: 0
+}
+
+h2 {
+  font-family: var(--serif);
+  font-size: 28px;
+  margin: 0 0 28px;
+  letter-spacing: .06em
+}
+
+#about p {
+  max-width: 36em;
+  margin: 0 0 14px
+}
+
+/* 聯絡 */
+#contact p {
+  max-width: 34em;
+  color: var(--muted);
+  margin: 0 0 24px
+}
+
+footer {
+  padding: 32px 0 48px;
+  color: var(--muted);
+  font-size: 14px
+}
+
+/* 手機版（寬度小於 600px） */
+@media (max-width:599px) {
+  .hero {
+    padding: 40px 0 32px
+  }
+
+  .hero .wrap {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    justify-items: center;
+    text-align: center
+  }
+
+  .photo {
+    width: 150px;
+    height: 150px
+  }
+
+  .links {
+    justify-content: center
+  }
+
+  section {
+    padding: 48px 0
+  }
+
+  h2 {
+    font-size: 24px
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto
+  }
+
+  * {
+    transition: none !important
+  }
+}
