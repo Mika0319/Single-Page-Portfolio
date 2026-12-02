@@ -199,6 +199,58 @@ h2 {
   margin: 0 0 14px
 }
 
+/*技能*/
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px
+}
+
+.group {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px
+}
+
+.group h3 {
+  margin: 0 0 16px;
+  font-size: 17px
+}
+
+.skill-tags {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 10px
+}
+
+.skill-tag {
+  position: relative;          
+  display: flex;
+  align-items: center;         
+  justify-content: center;     
+  text-align: center;
+  padding: 8px 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+  cursor: default;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease
+}
+
+.skill-tag:hover {
+  transform: scale(1.12);
+  z-index: 1;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  box-shadow: 0 6px 16px rgba(20, 33, 61, .25)
+}
+
 /* 聯絡 */
 #contact p {
   max-width: 34em;
