@@ -288,9 +288,22 @@ h2 {
   letter-spacing: .06em
 }
 
-#about p {
+.about-intro {
   max-width: 36em;
   margin: 0 0 14px
+}
+
+.about-subsection {
+  margin-top: 44px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line)
+}
+
+.subsection-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  margin: 0 0 22px;
+  letter-spacing: .05em
 }
 
 /*技能*/
@@ -307,7 +320,7 @@ h2 {
   padding: 24px
 }
 
-.group h3 {
+.group h4 {
   margin: 0 0 16px;
   font-size: 17px
 }
@@ -346,6 +359,24 @@ h2 {
 }
 
 /*經歷*/
+.exp-groups {
+  display: grid;
+  gap: 20px
+}
+
+.exp-group {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px
+}
+
+.exp-category {
+  margin: 0 0 18px;
+  font-size: 17px;
+  color: var(--accent)
+}
+
 .timeline {
   list-style: none;
   margin: 0;
@@ -355,7 +386,7 @@ h2 {
 
 .timeline li {
   position: relative;
-  padding-bottom: 36px
+  padding-bottom: 28px
 }
 
 .timeline li:last-child {
@@ -371,7 +402,7 @@ h2 {
   height: 12px;
   border-radius: 50%;
   background: var(--accent);
-  border: 3px solid var(--bg);
+  border: 3px solid var(--surface);
   transition: transform .2s
 }
 
@@ -396,7 +427,7 @@ h2 {
   font-size: 13px
 }
 
-.timeline h3 {
+.timeline h5 {
   margin: 2px 0 2px;
   font-size: 19px
 }

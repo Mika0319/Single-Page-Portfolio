@@ -18,7 +18,7 @@
     <!-- 左側導覽列 -->
     <nav class="sidenav" aria-label="主要選單">
       <div class="sidenav-brand">
-        <img class="sidenav-avatar" alt="" src="資料/證件照.jpg">
+        <img class="sidenav-avatar" alt="" src="資料/281390.jpg">
         <div>
           <p class="sidenav-name">陳彥綸</p>
           <p class="sidenav-sub">@mikachen</p>
@@ -27,8 +27,6 @@
       <ul>
         <li><a href="#home" data-page="home" class="is-active" aria-current="page">主頁</a></li>
         <li><a href="#about" data-page="about">關於我</a></li>
-        <li><a href="#skills" data-page="skills">Skills 技能</a></li>
-        <li><a href="#experience" data-page="experience">經歷</a></li>
         <li><a href="#projects" data-page="projects">Projects 作品</a></li>
         <li><a href="#contact" data-page="contact">聯絡</a></li>
       </ul>
@@ -40,7 +38,7 @@
         <section id="home" class="page is-active" aria-labelledby="home-title">
           <div class="wrap home-wrap">
             <header class="hero">
-              <img class="photo" alt="陳彥綸的大頭照（示意圖）" src="資料/證件照.jpg">
+              <img class="photo" alt="陳彥綸的大頭照（示意圖）" src="資料/281390.jpg">
               <!-- 預設大頭貼 data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23DDEFE8'/%3E%3Ccircle cx='100' cy='78' r='38' fill='%231F7A5C'/%3E%3Cpath d='M30 200c0-44 31-72 70-72s70 28 70 72z' fill='%231F7A5C'/%3E%3C/svg%3E -->
               <div>
                 <p class="hello">你好，我是</p>
@@ -62,63 +60,83 @@
         <section id="about" class="page" aria-labelledby="about-title" hidden>
           <div class="wrap">
             <h2 id="about-title">關於我</h2>
-            <p>目前就讀醫學資訊系大一，完全無相關背景，只是個普普通通的平民老百姓，正在學習更多程式與醫學相關資訊，希望畢業前可以學到很多東西。</p>
-          </div>
-        </section>
+            <p class="about-intro">目前就讀醫學資訊系大一，完全無相關背景，只是個普普通通的平民老百姓，正在學習更多程式與醫學相關資訊，希望畢業前可以學到很多東西。</p>
 
-        <section id="skills" class="page" aria-labelledby="skills-title" hidden>
-          <div class="wrap">
-            <h2 id="skills-title">技能</h2>
-            <div class="skill-groups">
-              <div class="group">
-                <h3>資訊技能</h3>
-                <div class="skill-tags">
-                  <span class="skill-tag">HTML／CSS</span>
-                  <span class="skill-tag">JavaScript</span>
-                  <span class="skill-tag">Git</span>
+            <div class="about-subsection" aria-labelledby="skills-title">
+              <h3 class="subsection-title" id="skills-title">技能</h3>
+              <div class="skill-groups">
+                <div class="group">
+                  <h4>資訊技能</h4>
+                  <div class="skill-tags">
+                    <span class="skill-tag">Java(學習中)</span>
+                    <span class="skill-tag">Git(學習中)</span>
+                  </div>
                 </div>
-              </div>
-              <div class="group">
-                <h3>設計與創作</h3>
-                <div class="skill-tags">
-                  <span class="skill-tag">簡報設計</span>
-                  <span class="skill-tag">影片剪輯</span>
-                  <span class="skill-tag">插圖設計</span>
+                <div class="group">
+                  <h4>設計與手作</h4>
+                  <div class="skill-tags">
+                    <span class="skill-tag">應援蝴蝶結</span>
+                    <span class="skill-tag">插圖設計</span>
+                  </div>
                 </div>
-              </div>
-              <div class="group">
-                <h3>音樂</h3>
-                <div class="skill-tags">
-                  <span class="skill-tag">鋼琴</span>
+                <div class="group">
+                  <h4>音樂</h4>
+                  <div class="skill-tags">
+                    <span class="skill-tag">鋼琴</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
 
-        <section id="experience" class="page" aria-labelledby="experience-title" hidden>
-          <div class="wrap">
-            <h2 id="experience-title">經歷</h2>
-            <ul class="timeline">
-              <li>
-                <p class="when">2026 年 9 月－至今</p>
-                <h3><span class="stage">大一</span>補習班工讀</h3>
-                <p class="org">○○文理補習班</p>
-                <p class="desc">負責改考卷、作業、打掃類的工作。</p>
-              </li>
-              <li>
-                <p class="when">2024 年 9 月－2025 年 6 月</p>
-                <h3><span class="stage">高中</span>小論文比賽</h3>
-                <p class="org">○○高中</p>
-                <p class="desc">高二時參加校定必修小論文比賽，但未得名。</p>
-              </li>
-              <li>
-                <p class="when">2018國小五年級</p>
-                <h3><span class="stage">國小</span>閩南語演講比賽</h3>
-                <p class="org">○○國小</p>
-                <p class="desc">小五時參加的閩南語演講比賽，但未得名。</p>
-              </li>
-            </ul>
+            <div class="about-subsection" aria-labelledby="experience-title">
+              <h3 class="subsection-title" id="experience-title">經歷</h3>
+              <div class="exp-groups">
+                <div class="exp-group">
+                  <h4 class="exp-category">學歷</h4>
+                  <ul class="timeline">
+                    <li>
+                      <p class="when">2026.09－now</p>
+                      <h5><span class="stage">大學</span>醫學資訊系</h5>
+                      <p class="org">天主教輔仁大學</p>
+                      <p class="desc">目前就讀大一，學習程式與醫學相關資訊。</p>
+                    </li>
+                    <li>
+                      <p class="when">2023.09－2026.06</p>
+                      <h5><span class="stage">高中</span>普通科</h5>
+                      <p class="org">大理高中(現北市大附中)</p>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="exp-group">
+                  <h4 class="exp-category">比賽</h4>
+                  <ul class="timeline">
+                    <li>
+                      <p class="when">2024 年 9 月－2025 年 6 月</p>
+                      <h5><span class="stage">高中</span>小論文比賽</h5>
+                      <p class="desc">高二時參加校定必修小論文比賽，但未得名。</p>
+                    </li>
+                    <li>
+                      <p class="when">2018國小五年級</p>
+                      <h5><span class="stage">國小</span>閩南語演講比賽</h5>
+                      <p class="desc">小五時參加的閩南語演講比賽，但未得名。</p>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="exp-group">
+                  <h4 class="exp-category">工作</h4>
+                  <ul class="timeline">
+                    <li>
+                      <p class="when">2026.09－now</p>
+                      <h5><span class="stage">大一</span>補習班工讀</h5>
+                      <p class="org">○○文理補習班</p>
+                      <p class="desc">負責改考卷、作業之類的打雜工作。</p>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 

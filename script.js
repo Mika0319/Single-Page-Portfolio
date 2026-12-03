@@ -3,6 +3,10 @@
   const navLinks = Array.from(document.querySelectorAll('.sidenav a[data-page]'));
   const pageTriggers = Array.from(document.querySelectorAll('[data-page]'));
   const validPages = new Set(pages.map((section) => section.id));
+  const pageAliases = {
+    skills: 'about',
+    experience: 'about',
+  };
 
   /**
    * 切換目前顯示的頁面並同步左側導覽列狀態與網址 hash。
@@ -10,7 +14,8 @@
    * @param {boolean} updateHash - 是否同步更新瀏覽器網址 hash
    */
   function showPage(targetId, updateHash = true) {
-    const nextId = validPages.has(targetId) ? targetId : 'home';
+    const resolvedId = pageAliases[targetId] || targetId;
+    const nextId = validPages.has(resolvedId) ? resolvedId : 'home';
 
     pages.forEach((section) => {
       const isMatch = section.id === nextId;
