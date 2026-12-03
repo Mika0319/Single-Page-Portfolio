@@ -9,153 +9,172 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
 
-  <!-- 個人資訊：姓名、照片、聯絡方式 -->
-  <header class="hero">
-    <div class="wrap">
-      <img class="photo" alt="陳彥綸的大頭照（示意圖）" src="資料/證件照.jpg">
-      <!-- 預設大頭貼 data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23DDEFE8'/%3E%3Ccircle cx='100' cy='78' r='38' fill='%231F7A5C'/%3E%3Cpath d='M30 200c0-44 31-72 70-72s70 28 70 72z' fill='%231F7A5C'/%3E%3C/svg%3E -->
-      <div>
-        <p class="hello">你好，我是</p>
-        <h1>陳彥綸</h1>
-        <p class="role">醫學資訊系大一新生</p>
-        <div class="links">
-          <a class="chip main" href="mailto:mikachen970319@gmail.com">Email｜mikachen970319@gmail.com</a>
-          <a class="chip" href="https://github.com/Mika0319" target="_blank" rel="noopener">GitHub</a>
-          <a class="chip" href="https://www.instagram.com/mikachen_0319/" target="_blank" rel="noopener">Instagram</a>
+  <div class="layout">
+    <!-- 左側導覽列 -->
+    <nav class="sidenav" aria-label="主要選單">
+      <div class="sidenav-brand">
+        <img class="sidenav-avatar" alt="" src="資料/證件照.jpg">
+        <div>
+          <p class="sidenav-name">陳彥綸</p>
+          <p class="sidenav-sub">導覽選單</p>
         </div>
       </div>
+      <ul>
+        <li><a href="#home" data-page="home" class="is-active" aria-current="page">主頁</a></li>
+        <li><a href="#about" data-page="about">關於我</a></li>
+        <li><a href="#skills" data-page="skills">Skills 技能</a></li>
+        <li><a href="#experience" data-page="experience">經歷</a></li>
+        <li><a href="#projects" data-page="projects">Projects 作品</a></li>
+        <li><a href="#contact" data-page="contact">聯絡</a></li>
+      </ul>
+    </nav>
+
+    <div class="content-area">
+      <main>
+        <!-- 主頁：個人資訊、歡迎簡介與快速入口 -->
+        <section id="home" class="page is-active" aria-labelledby="home-title">
+          <div class="wrap home-wrap">
+            <header class="hero">
+              <img class="photo" alt="陳彥綸的大頭照（示意圖）" src="資料/證件照.jpg">
+              <!-- 預設大頭貼 data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23DDEFE8'/%3E%3Ccircle cx='100' cy='78' r='38' fill='%231F7A5C'/%3E%3Cpath d='M30 200c0-44 31-72 70-72s70 28 70 72z' fill='%231F7A5C'/%3E%3C/svg%3E -->
+              <div>
+                <p class="hello">你好，我是</p>
+                <h1 id="home-title">陳彥綸</h1>
+                <p class="role">醫學資訊系大一新生</p>
+                <p class="home-intro">歡迎來到我的個人空間！這裡記錄了我的學習方向、技能累積與作品集。請透過左側導覽頁切換瀏覽各個頁面。</p>
+                <div class="links">
+                  <a class="chip main" href="#projects" data-page="projects">瀏覽作品集</a>
+                  <a class="chip" href="#about" data-page="about">認識我</a>
+                  <a class="chip" href="mailto:mikachen970319@gmail.com">Email</a>
+                  <a class="chip" href="https://github.com/Mika0319" target="_blank" rel="noopener">GitHub</a>
+                  <a class="chip" href="https://www.instagram.com/mikachen_0319/" target="_blank" rel="noopener">Instagram</a>
+                </div>
+              </div>
+            </header>
+          </div>
+        </section>
+
+        <section id="about" class="page" aria-labelledby="about-title" hidden>
+          <div class="wrap">
+            <h2 id="about-title">關於我</h2>
+            <p>現在是醫學資訊系大一新生，正在學習更多程式與醫學相關資訊，希望畢業前累積幾個能讓別人真正用到的作品。</p>
+          </div>
+        </section>
+
+        <section id="skills" class="page" aria-labelledby="skills-title" hidden>
+          <div class="wrap">
+            <h2 id="skills-title">技能</h2>
+            <div class="skill-groups">
+              <div class="group">
+                <h3>資訊技能</h3>
+                <div class="skill-tags">
+                  <span class="skill-tag">HTML／CSS</span>
+                  <span class="skill-tag">JavaScript</span>
+                  <span class="skill-tag">Git</span>
+                </div>
+              </div>
+              <div class="group">
+                <h3>設計與創作</h3>
+                <div class="skill-tags">
+                  <span class="skill-tag">簡報設計</span>
+                  <span class="skill-tag">影片剪輯</span>
+                  <span class="skill-tag">插圖設計</span>
+                </div>
+              </div>
+              <div class="group">
+                <h3>音樂</h3>
+                <div class="skill-tags">
+                  <span class="skill-tag">鋼琴</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="experience" class="page" aria-labelledby="experience-title" hidden>
+          <div class="wrap">
+            <h2 id="experience-title">經歷</h2>
+            <ul class="timeline">
+              <li>
+                <p class="when">2026 年 9 月－至今</p>
+                <h3><span class="stage">大一</span>補習班工讀</h3>
+                <p class="org">○○文理補習班</p>
+                <p class="desc">負責改考卷、作業、打掃類的工作。</p>
+              </li>
+              <li>
+                <p class="when">2024 年 9 月－2025 年 6 月</p>
+                <h3><span class="stage">高中</span>小論文比賽</h3>
+                <p class="org">○○高中</p>
+                <p class="desc">高二時參加校定必修小論文比賽，但未得名。</p>
+              </li>
+              <li>
+                <p class="when">2018國小五年級</p>
+                <h3><span class="stage">國小</span>閩南語演講比賽</h3>
+                <p class="org">○○國小</p>
+                <p class="desc">小五時參加的閩南語演講比賽，但未得名。</p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="projects" class="page" aria-labelledby="projects-title" hidden>
+          <div class="wrap">
+            <h2 id="projects-title">作品集</h2>
+            <div class="works">
+              <article class="card">
+                <div class="thumb t1" aria-hidden="true">小論文比賽</div>
+                <div class="body">
+                  <h3>高中小論文比賽-神奇手搖電</h3>
+                  <p>高二專題，研究不同添加物對手搖的導電性及其延伸。</p>
+                  <p class="role-line"><strong>角色分工：</strong>組員，負責撰寫小論文以及參與實驗。</p>
+                  <a class="go" href="資料/神奇手搖電2nd.docx.pdf">查看作品</a>
+                </div>
+              </article>
+              <article class="card">
+                <div class="thumb t2" aria-hidden="true">畫出自我</div>
+                <div class="body">
+                  <h3>畫出自我</h3>
+                  <p>高二美術課堂，設計並繪製自己的肖像畫。</p>
+                  <p class="role-line"><strong>角色分工：</strong>個人作業，負責設計與繪製。</p>
+                  <a class="go" href="資料/畫出自我.pdf">查看作品</a>
+                </div>
+              </article>
+              <article class="card">
+                <div class="thumb t3" aria-hidden="true">寫信馬拉松</div>
+                <div class="body">
+                  <h3>寫信馬拉松</h3>
+                  <p>國中英文課堂作業，試著參加寫信馬拉松活動，為受到壓迫人們發聲。</p>
+                  <p class="role-line"><strong>角色分工：</strong>個人作業，負責撰寫信件。</p>
+                  <a class="go" href="資料/10331陳彥綸-寫信馬拉松.pdf">查看作品</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" class="page" aria-labelledby="contact-title" hidden>
+          <div class="wrap">
+            <h2 id="contact-title">聯絡方式</h2>
+            <p>歡迎聯絡。</p>
+            <div class="links">
+              <a class="chip main" href="mailto:mikachen970319@gmail.com">寄信給我</a>
+              <a class="chip" href="https://github.com/Mika0319" target="_blank" rel="noopener">GitHub</a>
+              <a class="chip" href="https://www.instagram.com/mikachen_0319/" target="_blank" rel="noopener">Instagram</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div class="wrap">© 2026 陳彥綸．保留所有權利</div>
+      </footer>
     </div>
-  </header>
-
-  <nav class="topbar" aria-label="主要選單">
-    <ul>
-      <li><a href="#about">關於我</a></li>
-      <li><a href="#skills">Skills 技能</a></li>
-      <li><a href="#experience">經歷</a></li>
-      <li><a href="#projects">Projects 作品</a></li>
-      <li><a href="#contact">聯絡</a></li>
-    </ul>
-  </nav>
-
-  <main>
-    <section id="about">
-      <div class="wrap">
-        <h2>關於我</h2>
-        <p>現在是醫學資訊系大一新生，正在學習更多程式與醫學相關資訊，希望畢業前累積幾個能讓別人真正用到的作品。</p>
-      </div>
-    </section>
-
-    <section id="skills">
-      <div class="wrap">
-        <h2>技能</h2>
-        <div class="skill-groups">
-          <div class="group">
-            <h3>資訊技能</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">HTML／CSS</span>
-              <span class="skill-tag">JavaScript</span>
-              <span class="skill-tag">Git</span>
-            </div>
-          </div>
-          <div class="group">
-            <h3>設計與創作</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">簡報設計</span>
-              <span class="skill-tag">影片剪輯</span>
-              <span class="skill-tag">插圖設計</span>
-            </div>
-          </div>
-          <div class="group">
-            <h3>音樂</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">鋼琴</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience">
-      <div class="wrap">
-        <h2>經歷</h2>
-        <ul class="timeline">
-          <li>
-            <p class="when">2026 年 9 月－至今</p>
-            <h3><span class="stage">大一</span>補習班工讀</h3>
-            <p class="org">○○文理補習班</p>
-            <p class="desc">負責改考卷、作業、打掃類的工作。</p>
-          </li>
-          <li>
-            <p class="when">2024 年 9 月－2025 年 6 月</p>
-            <h3><span class="stage">高中</span>小論文比賽</h3>
-            <p class="org">○○高中</p>
-            <p class="desc">高二時參加校定必修小論文比賽，但未得名。</p>
-          </li>
-          <li>
-            <p class="when">2018國小五年級</p>
-            <h3><span class="stage">國小</span>閩南語演講比賽</h3>
-            <p class="org">○○國小</p>
-            <p class="desc">小五時參加的閩南語演講比賽，但未得名。</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="wrap">
-        <h2>作品集</h2>
-        <div class="works">
-          <article class="card">
-            <div class="thumb t1" aria-hidden="true">小論文比賽</div>
-            <div class="body">
-              <h3>高中小論文比賽-神奇手搖電</h3>
-              <p>高二專題，研究不同添加物對手搖的導電性及其延伸。</p>
-              <p class="role-line"><strong>角色分工：</strong>組員，負責撰寫小論文以及參與實驗。</p>
-              <a class="go" href="作品/神奇手搖電2nd.docx.pdf">查看作品</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="thumb t2" aria-hidden="true">畫出自我</div>
-            <div class="body">
-              <h3>畫出自我</h3>
-              <p>高二美術課堂，設計並繪製自己的肖像畫。</p>
-              <p class="role-line"><strong>角色分工：</strong>個人作業，負責設計與繪製。</p>
-              <a class="go" href="作品/畫出自我.pdf">查看作品</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="thumb t3" aria-hidden="true">寫信馬拉松</div>
-            <div class="body">
-              <h3>寫信馬拉松</h3>
-              <p>國中英文課堂作業，試著參加寫信馬拉松活動，為受到壓迫人們發聲。</p>
-              <p class="role-line"><strong>角色分工：</strong>個人作業，負責撰寫信件。</p>
-              <a class="go" href="作品/10331陳彥綸-寫信馬拉松.pdf">查看作品</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="wrap">
-        <h2>聯絡方式</h2>
-        <p>歡迎聯絡。</p>
-        <div class="links">
-          <a class="chip main" href="mailto:hello@example.com">寄信給我</a>
-          <a class="chip" href="https://github.com/Mika0319" target="_blank" rel="noopener">GitHub</a>
-          <a class="chip" href="https://www.instagram.com/mikachen_0319/" target="_blank" rel="noopener">Instagram</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">© 2026 陳彥綸．保留所有權利</div>
-  </footer>
+  </div>
 
 </body>
 
