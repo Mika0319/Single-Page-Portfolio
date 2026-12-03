@@ -251,6 +251,74 @@ h2 {
   box-shadow: 0 6px 16px rgba(20, 33, 61, .25)
 }
 
+/*經歷*/
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 24px;
+  border-left: 2px solid var(--line)   
+}
+
+.timeline li {
+  position: relative;      
+  padding-bottom: 36px
+}
+
+.timeline li:last-child {
+  padding-bottom: 0
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;      
+  left: -31px;                 
+  top: 9px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg);
+  transition: transform .2s
+}
+
+.timeline li:hover::before {
+  transform: scale(1.5)
+}
+
+.when {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px
+}
+
+.stage {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 13px
+}
+
+.timeline h3 {
+  margin: 2px 0 2px;
+  font-size: 19px
+}
+
+.org {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-weight: 500
+}
+
+.timeline p.desc {
+  margin: 0;
+  max-width: 40em;
+  color: var(--muted)
+}
+
 /* 聯絡 */
 #contact p {
   max-width: 34em;
