@@ -319,6 +319,86 @@ h2 {
   color: var(--muted)
 }
 
+/*作品集*/
+.works {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(20, 33, 61, .18)
+}
+
+.thumb {
+  aspect-ratio: 16/9;
+  display: grid;
+  place-items: center; 
+  font-family: var(--serif);
+  font-size: 24px;
+  color: #fff
+}
+
+.t1 {
+  background: #1F7A5C
+}
+
+.t2 {
+  background: #3A5BA0
+}
+
+.t3 {
+  background: #9A5B2E
+}
+
+.t4 {
+  background: #7A3E8C
+}
+
+.card .body {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1 
+}
+
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 18px
+}
+
+.card p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 15px
+}
+
+.card .role-line {
+  color: var(--ink)
+}
+
+.card .go {
+  margin-top: auto;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none
+}
+
+.card .go:hover {
+  text-decoration: underline
+}
+
 /* 聯絡 */
 #contact p {
   max-width: 34em;
