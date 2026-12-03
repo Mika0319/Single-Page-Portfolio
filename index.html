@@ -24,12 +24,59 @@
           <p class="sidenav-sub">@mikachen</p>
         </div>
       </div>
-      <ul>
+      <ul class="sidenav-menu">
         <li><a href="#home" data-page="home" class="is-active" aria-current="page">主頁</a></li>
         <li><a href="#about" data-page="about">關於我</a></li>
-        <li><a href="#projects" data-page="projects">Projects 作品</a></li>
+        <li><a href="#projects" data-page="projects">作品集</a></li>
         <li><a href="#contact" data-page="contact">聯絡</a></li>
       </ul>
+
+      <div class="music-player" aria-label="音樂播放器">
+        <button type="button" class="player-toggle" id="playlist-toggle" aria-expanded="false"
+          aria-controls="playlist-panel">
+          <span class="player-toggle-label">
+            <span class="music-icon" aria-hidden="true">♪</span>
+            <span>音樂播放清單</span>
+          </span>
+          <span class="toggle-arrow" aria-hidden="true">▾</span>
+        </button>
+
+        <div class="player-now">
+          <p class="track-title" id="track-title">OMG</p>
+          <p class="track-status" id="track-status">已暫停</p>
+        </div>
+
+        <div class="player-progress">
+          <input type="range" class="range-slider" id="progress-bar" min="0" max="1000" value="0" aria-label="歌曲進度">
+          <div class="time-row">
+            <span id="current-time">00:00</span>
+            <span id="total-time">00:00</span>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <button type="button" class="ctrl-btn" id="prev-track" aria-label="上一首" title="上一首">⏮</button>
+          <button type="button" class="ctrl-btn is-primary" id="play-pause" aria-label="播放" title="播放 / 暫停">▶</button>
+          <button type="button" class="ctrl-btn" id="next-track" aria-label="下一首" title="下一首">⏭</button>
+        </div>
+
+        <div class="player-modes" role="group" aria-label="播放模式">
+          <button type="button" class="mode-btn is-active" data-mode="sequential" aria-pressed="true"
+            title="依序播放">依序</button>
+          <button type="button" class="mode-btn" data-mode="shuffle" aria-pressed="false" title="隨機播放">隨機</button>
+          <button type="button" class="mode-btn" data-mode="repeat" aria-pressed="false" title="單曲循環播放">循環</button>
+        </div>
+
+        <div class="player-volume">
+          <button type="button" class="vol-btn" id="mute-toggle" aria-label="靜音" title="靜音 / 取消靜音">🔊</button>
+          <input type="range" class="range-slider" id="volume-slider" min="0" max="100" value="80" aria-label="音量調整">
+          <span class="vol-value" id="volume-value">80%</span>
+        </div>
+
+        <div class="playlist-panel" id="playlist-panel" hidden>
+          <ul class="playlist-list" id="playlist-list" aria-label="曲目清單"></ul>
+        </div>
+      </div>
     </nav>
 
     <div class="content-area">
