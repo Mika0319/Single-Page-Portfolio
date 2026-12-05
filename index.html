@@ -14,6 +14,86 @@
 
 <body>
 
+  <!-- 右上角快捷控制鈕（靜音開關在播放清單鈕旁 + 抽屜開收鈕） -->
+  <div class="floating-audio-right">
+    <!-- From Uiverse.io by catraco - https://uiverse.io/catraco/dry-robin-61
+         MIT License, Copyright (c) catraco, catraco (Catraco), catraco (Catraco) -->
+    <label class="float-icon-btn uiverse-mute-toggle is-floating-mute" title="靜音 / 取消靜音">
+      <input checked="checked" type="checkbox" id="quick-mute-checkbox" aria-label="靜音 / 取消靜音">
+      <svg viewBox="0 0 576 512" height="1em" xmlns="http://www.w3.org/2000/svg" class="uiverse-mute-icon" aria-hidden="true">
+        <path d="M301.1 34.8C312.6 40 320 51.4 320 64V448c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352H64c-35.3 0-64-28.7-64-64V224c0-35.3 28.7-64 64-64h67.8L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM425 167l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"></path>
+      </svg>
+      <svg viewBox="0 0 448 512" height="1em" xmlns="http://www.w3.org/2000/svg" class="uiverse-voice-icon" aria-hidden="true">
+        <path d="M301.1 34.8C312.6 40 320 51.4 320 64V448c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352H64c-35.3 0-64-28.7-64-64V224c0-35.3 28.7-64 64-64h67.8L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM412.6 181.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5z"></path>
+      </svg>
+    </label>
+    <button type="button" class="float-icon-btn" id="drawer-toggle-btn" aria-expanded="false"
+      aria-controls="music-drawer" aria-label="展開音樂清單" title="開啟 / 收合音樂清單">
+      <span class="music-note">♪</span>
+      <span class="drawer-arrow" aria-hidden="true">◀</span>
+    </button>
+  </div>
+
+  <!-- 右側可開收的音樂抽屜面板 -->
+  <aside class="music-drawer" id="music-drawer" aria-label="My Songs 音樂播放器" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="player-toggle-label">
+        <span class="music-icon" aria-hidden="true">♪</span>
+        <span>My Songs</span>
+      </span>
+      <button type="button" class="drawer-close-btn" id="drawer-close-btn" aria-label="收合音樂清單" title="收合">
+        →
+      </button>
+    </div>
+
+    <div class="player-now">
+      <p class="track-title" id="track-title">OMG</p>
+      <p class="track-status" id="track-status">已暫停</p>
+    </div>
+
+    <div class="player-progress">
+      <input type="range" class="range-slider" id="progress-bar" min="0" max="1000" value="0" aria-label="歌曲進度">
+      <div class="time-row">
+        <span id="current-time">00:00</span>
+        <span id="total-time">00:00</span>
+      </div>
+    </div>
+
+    <div class="player-controls">
+      <button type="button" class="ctrl-btn" id="prev-track" aria-label="上一首" title="上一首">⏮</button>
+      <button type="button" class="ctrl-btn is-primary" id="play-pause" aria-label="播放" title="播放 / 暫停">▶</button>
+      <button type="button" class="ctrl-btn" id="next-track" aria-label="下一首" title="下一首">⏭</button>
+    </div>
+
+    <div class="player-modes" role="group" aria-label="播放模式">
+      <button type="button" class="mode-btn is-active" data-mode="sequential" aria-pressed="true"
+        title="依序播放">依序</button>
+      <button type="button" class="mode-btn" data-mode="shuffle" aria-pressed="false" title="隨機播放">隨機</button>
+      <button type="button" class="mode-btn" data-mode="repeat" aria-pressed="false" title="單曲循環播放">循環</button>
+    </div>
+
+    <div class="player-volume">
+      <!-- From Uiverse.io by catraco - https://uiverse.io/catraco/dry-robin-61
+           MIT License, Copyright (c) catraco, catraco (Catraco), catraco (Catraco) -->
+      <label class="vol-btn uiverse-mute-toggle is-drawer-mute" title="靜音 / 取消靜音">
+        <input checked="checked" type="checkbox" id="mute-checkbox" aria-label="靜音 / 取消靜音">
+        <svg viewBox="0 0 576 512" height="1em" xmlns="http://www.w3.org/2000/svg" class="uiverse-mute-icon" aria-hidden="true">
+          <path d="M301.1 34.8C312.6 40 320 51.4 320 64V448c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352H64c-35.3 0-64-28.7-64-64V224c0-35.3 28.7-64 64-64h67.8L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM425 167l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"></path>
+        </svg>
+        <svg viewBox="0 0 448 512" height="1em" xmlns="http://www.w3.org/2000/svg" class="uiverse-voice-icon" aria-hidden="true">
+          <path d="M301.1 34.8C312.6 40 320 51.4 320 64V448c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352H64c-35.3 0-64-28.7-64-64V224c0-35.3 28.7-64 64-64h67.8L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM412.6 181.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5z"></path>
+        </svg>
+      </label>
+      <input type="range" class="range-slider" id="volume-slider" min="0" max="100" value="80" aria-label="音量調整">
+      <span class="vol-value" id="volume-value">80%</span>
+    </div>
+
+    <div class="playlist-panel" id="playlist-panel">
+      <p class="playlist-heading">曲目清單</p>
+      <ul class="playlist-list" id="playlist-list" aria-label="曲目清單"></ul>
+    </div>
+  </aside>
+
   <div class="layout">
     <!-- 左側導覽列 -->
     <nav class="sidenav" aria-label="主要選單">
@@ -24,11 +104,11 @@
           <p class="sidenav-sub">@mikachen</p>
         </div>
       </div>
-      <ul>
+      <ul class="sidenav-menu">
         <li><a href="#home" data-page="home" class="is-active" aria-current="page">主頁</a></li>
         <li><a href="#about" data-page="about">關於我</a></li>
-        <li><a href="#projects" data-page="projects">Projects 作品</a></li>
-        <li><a href="#contact" data-page="contact">聯絡</a></li>
+        <li><a href="#projects" data-page="projects">作品集</a></li>
+        <li><a href="#contact" data-page="contact">聯絡我</a></li>
       </ul>
     </nav>
 
@@ -39,18 +119,38 @@
           <div class="wrap home-wrap">
             <header class="hero">
               <img class="photo" alt="陳彥綸的大頭照（示意圖）" src="資料/281390.jpg">
-              <!-- 預設大頭貼 data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23DDEFE8'/%3E%3Ccircle cx='100' cy='78' r='38' fill='%231F7A5C'/%3E%3Cpath d='M30 200c0-44 31-72 70-72s70 28 70 72z' fill='%231F7A5C'/%3E%3C/svg%3E -->
               <div>
                 <p class="hello">你好，我是</p>
-                <h1 id="home-title">陳彥綸</h1>
+                <h1 id="home-title" class="name-fx fx-18"><span class="name-fx-label">陳彥綸</span></h1>
                 <p class="role">醫學資訊系大一新生</p>
                 <p class="home-intro">歡迎來到我的個人空間！這裡記錄了我的學習方向、技能累積與作品集。請透過左側導覽頁切換瀏覽各個頁面。</p>
                 <div class="links">
                   <a class="chip main" href="#projects" data-page="projects">瀏覽作品集</a>
                   <a class="chip" href="#about" data-page="about">認識我</a>
-                  <a class="chip" href="mailto:mikachen970319@gmail.com">Email</a>
-                  <a class="chip" href="https://github.com/Mika0319" target="_blank" rel="noopener">GitHub</a>
-                  <a class="chip" href="https://www.instagram.com/mikachen_0319/" target="_blank" rel="noopener">Instagram</a>
+                  <a class="chip" href="mailto:mikachen970319@gmail.com">
+                    <svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <polyline points="3 7 12 13 21 7" />
+                    </svg>
+                    <span>Email</span>
+                  </a>
+                  <a class="chip" href="https://github.com/Mika0319" target="_blank" rel="noopener">
+                    <svg class="chip-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path
+                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+                    </svg>
+                    <span>GitHub</span>
+                  </a>
+                  <a class="chip" href="https://www.instagram.com/mikachen_0319/" target="_blank" rel="noopener">
+                    <svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="2" width="20" height="20" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span>Instagram</span>
+                  </a>
                 </div>
               </div>
             </header>
@@ -178,11 +278,84 @@
         <section id="contact" class="page" aria-labelledby="contact-title" hidden>
           <div class="wrap">
             <h2 id="contact-title">聯絡方式</h2>
-            <p>歡迎聯絡。</p>
-            <div class="links">
-              <a class="chip main" href="mailto:mikachen970319@gmail.com">寄信給我</a>
-              <a class="chip" href="https://github.com/Mika0319" target="_blank" rel="noopener">GitHub</a>
-              <a class="chip" href="https://www.instagram.com/mikachen_0319/" target="_blank" rel="noopener">Instagram</a>
+            <p class="contact-intro">如果有學習交流、作品合作或任何想聊的話題，歡迎透過以下方式聯絡我。</p>
+
+            <div class="contact-layout">
+              <!-- 電子郵件專區 -->
+              <div class="contact-email-card">
+                <div class="contact-email-main">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <polyline points="3 7 12 13 21 7" />
+                    </svg>
+                  </span>
+                  <div class="contact-email-info">
+                    <span class="contact-label">電子郵件</span>
+                    <a class="contact-email-address" id="contact-email-address"
+                      href="mailto:mikachen970319@gmail.com">mikachen970319@gmail.com</a>
+                  </div>
+                </div>
+                <div class="contact-email-actions">
+                  <button type="button" class="chip" id="copy-email" data-email="mikachen970319@gmail.com">
+                    <svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    <span id="copy-email-text">複製信箱</span>
+                  </button>
+                  <!-- From Uiverse.io by adamgiebl - https://uiverse.io/adamgiebl/smart-moth-68
+                       MIT License, Copyright (c) adamgiebl (Adam Giebl) -->
+                  <a class="uiverse-send-btn" href="mailto:mikachen970319@gmail.com">
+                    <span class="uiverse-send-svg-wrapper-1" aria-hidden="true">
+                      <span class="uiverse-send-svg-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
+                          <path fill="none" d="M0 0h24v24H0z"></path>
+                          <path fill="currentColor"
+                            d="M1.946 9.315c-.522-.174-.527-.455.01-.634l19.087-6.362c.529-.176.832.12.684.638l-5.454 19.086c-.15.529-.455.547-.679.045L12 14l6-8-8 6-8.054-2.685z">
+                          </path>
+                        </svg>
+                      </span>
+                    </span>
+                    <span class="uiverse-send-label">寄信給我</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- 其他社群連結 -->
+              <div class="contact-links">
+                <a class="contact-card" href="https://github.com/Mika0319" target="_blank" rel="noopener">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+                    </svg>
+                  </span>
+                  <div class="contact-card-body">
+                    <span class="contact-label">GitHub</span>
+                    <span class="contact-handle">@Mika0319</span>
+                  </div>
+                  <span class="contact-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a class="contact-card" href="https://www.instagram.com/mikachen_0319/" target="_blank" rel="noopener">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <rect x="2" y="2" width="20" height="20" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  </span>
+                  <div class="contact-card-body">
+                    <span class="contact-label">Instagram</span>
+                    <span class="contact-handle">@mikachen_0319</span>
+                  </div>
+                  <span class="contact-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
           </div>
         </section>

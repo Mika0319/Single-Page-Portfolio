@@ -166,45 +166,206 @@ main {
   filter: brightness(1.06)
 }
 
-/* 左側可開關音樂播放清單 */
-.music-player {
-  margin-top: auto;
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--bg);
+/* =========================================================
+   右上角快捷控制按鈕（靜音快捷按鈕 + 音樂清單開關按鈕）
+   ========================================================= */
+.floating-audio-right {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 40;
   display: flex;
-  flex-direction: column;
-  gap: 10px
+  align-items: center;
+  gap: 8px;
 }
 
-.player-toggle {
-  width: 100%;
+/* From Uiverse.io by catraco - https://uiverse.io/catraco/dry-robin-61
+   MIT License, Copyright (c) catraco, catraco (Catraco), catraco (Catraco) */
+.uiverse-mute-toggle {
+  --mute-color: var(--ink);
+  --mute-size: 18px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  font-size: var(--mute-size);
+  user-select: none;
+  fill: var(--mute-color);
+  color: var(--mute-color);
+}
+
+.uiverse-mute-toggle.is-floating-mute {
+  width: 40px;
+  padding: 0;
+}
+
+.uiverse-mute-toggle.is-drawer-mute {
+  --mute-size: 16px;
+}
+
+.uiverse-mute-toggle:hover {
+  fill: var(--accent);
+}
+
+.uiverse-mute-toggle .uiverse-mute-icon {
+  position: absolute;
+  fill: var(--muted);
+  animation: uiverse-keyframes-fill 0.5s;
+}
+
+.uiverse-mute-toggle .uiverse-voice-icon {
+  position: absolute;
+  display: none;
+  animation: uiverse-keyframes-fill 0.5s;
+}
+
+.uiverse-mute-toggle input:checked ~ .uiverse-mute-icon {
+  display: none;
+}
+
+.uiverse-mute-toggle input:checked ~ .uiverse-voice-icon {
+  display: block;
+}
+
+.uiverse-mute-toggle input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.uiverse-mute-toggle:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@keyframes uiverse-keyframes-fill {
+  0% {
+    transform: rotate(0deg) scale(0);
+    opacity: 0;
+  }
+
+  50% {
+    transform: rotate(-10deg) scale(1.2);
+  }
+}
+
+.float-icon-btn {
+  height: 40px;
+  min-width: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .14);
+  transition: background .2s, border-color .2s, transform .15s, color .2s;
+}
+
+.float-icon-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.float-icon-btn.is-muted {
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+.float-icon-btn .music-note {
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.float-icon-btn .drawer-arrow {
+  font-size: 11px;
+  color: var(--muted);
+  transition: transform .25s ease;
+}
+
+.float-icon-btn[aria-expanded="true"] .drawer-arrow {
+  transform: rotate(180deg);
+}
+
+/* =========================================================
+   右側可開收的音樂抽屜面板
+   ========================================================= */
+.music-drawer {
+  position: fixed;
+  top: 72px;
+  right: 20px;
+  width: 270px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .24);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 35;
+
+  /* 預設往右側收合隱藏 */
+  transform: translateX(calc(100% + 32px));
+  opacity: 0;
+  visibility: hidden;
+  transition: transform .3s cubic-bezier(0.22, 1, 0.36, 1), opacity .25s ease, visibility .3s;
+}
+
+.music-drawer.is-open {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 6px 8px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background .2s, color .2s
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
 }
 
-.player-toggle:hover {
+.drawer-close-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+
+.drawer-close-btn:hover {
+  border-color: var(--accent);
   background: var(--accent-soft);
-  color: var(--accent)
+  color: var(--accent);
 }
 
 .player-toggle-label {
   display: flex;
   align-items: center;
-  gap: 6px
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .music-icon {
@@ -212,23 +373,13 @@ main {
   font-size: 15px
 }
 
-.toggle-arrow {
-  font-size: 13px;
-  color: var(--muted);
-  transition: transform .2s
-}
-
-.player-toggle[aria-expanded="true"] .toggle-arrow {
-  transform: rotate(180deg)
-}
-
 .player-now {
-  padding: 0 6px
+  padding: 0 4px
 }
 
 .track-title {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--ink);
   white-space: nowrap;
@@ -246,7 +397,7 @@ main {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 0 4px
+  padding: 0 2px
 }
 
 .range-slider {
@@ -303,7 +454,7 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px
+  gap: 10px
 }
 
 .player-modes {
@@ -312,7 +463,7 @@ main {
   gap: 4px;
   padding: 3px;
   border-radius: 9px;
-  background: var(--surface);
+  background: var(--bg);
   border: 1px solid var(--line)
 }
 
@@ -381,7 +532,7 @@ main {
   height: 36px;
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: var(--surface);
+  background: var(--bg);
   color: var(--ink);
   font-size: 14px;
   line-height: 1;
@@ -415,9 +566,15 @@ main {
 
 .playlist-panel {
   border-top: 1px solid var(--line);
-  padding-top: 8px;
-  max-height: 180px;
-  overflow-y: auto
+  padding-top: 10px;
+}
+
+.playlist-heading {
+  margin: 0 0 6px;
+  padding: 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
 }
 
 .playlist-list {
@@ -537,7 +694,7 @@ h1 {
   letter-spacing: .04em
 }
 
-/* 主頁姓名底線特效 */
+/* 主頁姓名底線置中展開特效（fx-18） */
 .name-fx {
   --fx-line: var(--accent);
   position: relative;
@@ -955,6 +1112,77 @@ h2 {
   gap: 10px
 }
 
+/* From Uiverse.io by adamgiebl - https://uiverse.io/adamgiebl/smart-moth-68
+   MIT License, Copyright (c) adamgiebl (Adam Giebl) */
+.uiverse-send-btn {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 8px 18px 8px 15px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  text-decoration: none;
+  overflow: hidden;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.uiverse-send-btn .uiverse-send-svg-wrapper-1,
+.uiverse-send-btn .uiverse-send-svg-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.uiverse-send-btn .uiverse-send-label {
+  display: block;
+  margin-left: 0.45em;
+  transition: transform 0.3s ease-in-out;
+}
+
+.uiverse-send-btn svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  transform-origin: center center;
+  transition: transform 0.3s ease-in-out;
+}
+
+.uiverse-send-btn:hover {
+  filter: brightness(1.08);
+}
+
+.uiverse-send-btn:hover .uiverse-send-svg-wrapper {
+  animation: uiverse-fly-1 0.6s ease-in-out infinite alternate;
+}
+
+.uiverse-send-btn:hover svg {
+  transform: translateX(2.1em) rotate(45deg) scale(1.1);
+}
+
+.uiverse-send-btn:hover .uiverse-send-label {
+  transform: translateX(6.5em);
+}
+
+.uiverse-send-btn:active {
+  transform: scale(0.95);
+}
+
+@keyframes uiverse-fly-1 {
+  from {
+    transform: translateY(0.1em);
+  }
+
+  to {
+    transform: translateY(-0.1em);
+  }
+}
+
+
 .contact-links {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -1026,7 +1254,7 @@ footer {
 
   .sidenav {
     height: auto;
-    padding: 8px 16px;
+    padding: 10px 116px 10px 16px;
     gap: 8px;
     border-right: 0;
     border-bottom: 1px solid var(--line);
@@ -1053,32 +1281,20 @@ footer {
     transform: none
   }
 
-  .music-player {
-    margin-top: 0;
-    padding: 8px 12px;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 8px 10px
+  .floating-audio-right {
+    top: 8px;
+    right: 12px;
   }
 
-  .player-now {
-    display: none
-  }
-
-  .player-progress,
-  .player-modes,
-  .player-volume,
-  .playlist-panel {
-    grid-column: 1 / -1
-  }
-
-  .playlist-panel {
-    max-height: 150px
+  .music-drawer {
+    top: 58px;
+    right: 12px;
+    width: calc(100vw - 24px);
+    max-width: 300px;
   }
 
   .content-area {
-    min-height: calc(100vh - 104px)
+    min-height: calc(100vh - 56px)
   }
 }
 
