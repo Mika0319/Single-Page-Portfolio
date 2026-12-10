@@ -1025,10 +1025,11 @@ h2 {
 }
 
 /*作品集*/
+/*作品集（feature/B：強調懸停位移與膠囊按鈕版）*/
 .works {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px
+  gap: 26px
 }
 
 .card {
@@ -1036,14 +1037,14 @@ h2 {
   flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
-  transition: transform .25s ease, box-shadow .25s ease
+  transition: transform .28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .28s ease
 }
 
 .card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 28px rgba(105, 39, 66, .16)
+  transform: translateY(-10px);
+  box-shadow: 0 18px 34px rgba(105, 39, 66, .22)
 }
 
 .thumb {
@@ -1052,7 +1053,12 @@ h2 {
   place-items: center;
   font-family: var(--serif);
   font-size: 24px;
-  color: #fff
+  color: #fff;
+  transition: transform .3s ease
+}
+
+.card:hover .thumb {
+  transform: scale(1.04)
 }
 
 .t1 {
@@ -1072,7 +1078,7 @@ h2 {
 }
 
 .card .body {
-  padding: 18px 20px 22px;
+  padding: 20px 20px 24px;
   display: flex;
   flex-direction: column;
   flex: 1
@@ -1095,13 +1101,33 @@ h2 {
 
 .card .go {
   margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--accent-soft);
   color: var(--accent);
+  font-size: 14px;
   font-weight: 700;
-  text-decoration: none
+  text-decoration: none;
+  transition: background .2s, color .2s, transform .15s
+}
+
+.card .go::after {
+  content: "→";
+  transition: transform .2s
 }
 
 .card .go:hover {
-  text-decoration: underline
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none
+}
+
+.card .go:hover::after {
+  transform: translateX(3px)
 }
 
 /* 聯絡 */
