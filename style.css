@@ -1185,13 +1185,6 @@ h2 {
   gap: 10px
 }
 
-.test-contact-btn {
-  border-style: dashed;
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-
 /* From Uiverse.io by adamgiebl - https://uiverse.io/adamgiebl/smart-moth-68
    MIT License, Copyright (c) adamgiebl (Adam Giebl) */
 .uiverse-send-btn {
