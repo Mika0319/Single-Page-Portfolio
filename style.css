@@ -1,3 +1,6 @@
+/* =========================================================
+   style.css（已包含抽屜箭頭 180 度穩定旋轉 & Uiverse Play&Pause 按鈕樣式）
+   ========================================================= */
 :root {
   --bg: #FDF7F9;
   --surface: #FFFFFF;
@@ -87,6 +90,7 @@ main {
   top: 0;
   height: 100vh;
   overflow-y: auto;
+  scroll-behavior: smooth;
   padding: 32px 20px 24px;
   background: var(--surface);
   border-right: 1px solid var(--line);
@@ -290,9 +294,14 @@ main {
 }
 
 .float-icon-btn .drawer-arrow {
-  font-size: 11px;
+  display: block;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
   color: var(--muted);
-  transition: transform .25s ease;
+  transform-origin: 50% 50%;
+  transform: rotate(0deg);
+  transition: transform .28s cubic-bezier(0.22, 1, 0.36, 1), color .2s;
 }
 
 .float-icon-btn[aria-expanded="true"] .drawer-arrow {
@@ -309,6 +318,7 @@ main {
   width: 270px;
   max-height: calc(100vh - 96px);
   overflow-y: auto;
+  scroll-behavior: smooth;
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -455,6 +465,79 @@ main {
   align-items: center;
   justify-content: center;
   gap: 10px
+}
+
+/* From Uiverse.io by bbaginuk - https://uiverse.io/bbaginuk/quiet-lionfish-18
+   MIT License, Copyright (c) bbaginuk */
+.uiverse-play-toggle {
+  --play-color: var(--on-accent);
+  --size: 42px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  cursor: pointer;
+  font-size: 15px;
+  user-select: none;
+  fill: var(--play-color);
+  transition: transform .15s, filter .2s, background .2s, border-color .2s;
+}
+
+.uiverse-play-toggle:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.uiverse-play-toggle:active {
+  transform: scale(0.95);
+}
+
+.uiverse-play-toggle .play-icon {
+  position: absolute;
+  animation: uiverse-play-fill 0.3s;
+}
+
+.uiverse-play-toggle .pause-icon {
+  position: absolute;
+  display: none;
+  animation: uiverse-play-fill 0.3s;
+}
+
+.uiverse-play-toggle input:checked ~ .play-icon {
+  display: none;
+}
+
+.uiverse-play-toggle input:checked ~ .pause-icon {
+  display: block;
+}
+
+.uiverse-play-toggle input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.uiverse-play-toggle:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@keyframes uiverse-play-fill {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
 }
 
 .player-modes {
@@ -626,36 +709,26 @@ main {
   flex-shrink: 0
 }
 
-/* 頁面切換 */
+/* 單頁捲動區塊 */
 .page {
-  display: none;
-  padding: 56px 0
-}
-
-.page.is-active {
   display: block;
-  animation: pageFade .28s ease
+  padding: 72px 0;
+  scroll-margin-top: 16px;
+  border-bottom: 1px solid var(--line)
 }
 
-#home.page.is-active {
-  flex: 1;
+.page:last-of-type {
+  border-bottom: 0
+}
+
+#home.page {
+  min-height: 85vh;
   display: flex;
   align-items: center
 }
 
 .home-wrap {
   width: 100%
-}
-
-@keyframes pageFade {
-  from {
-    opacity: 0;
-    transform: translateY(8px)
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0)
-  }
 }
 
 /* 主頁：個人資訊 */
@@ -1291,6 +1364,15 @@ footer {
     right: 12px;
     width: calc(100vw - 24px);
     max-width: 300px;
+  }
+
+  .page {
+    scroll-margin-top: 68px
+  }
+
+  #home.page {
+    min-height: auto;
+    padding: 48px 0
   }
 
   .content-area {

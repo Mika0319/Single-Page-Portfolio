@@ -8,18 +8,25 @@
     experience: 'about',
   };
 
-  function showPage(targetId, updateHash = true) {
-    const resolvedId = pageAliases[targetId] || targetId;
-    const nextId = validPages.has(resolvedId) ? resolvedId : 'home';
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let wheelRafId = null;
+  let wheelCurrentY = window.scrollY;
+  let wheelTargetY = window.scrollY;
 
-    pages.forEach((section) => {
-      const isMatch = section.id === nextId;
-      section.classList.toggle('is-active', isMatch);
-      section.hidden = !isMatch;
-    });
+  function cancelSmoothWheel() {
+    if (wheelRafId) {
+      cancelAnimationFrame(wheelRafId);
+      wheelRafId = null;
+    }
+  }
 
+  let scrollSpyTicking = false;
+  let isProgrammaticScroll = false;
+  let programmaticTimer = null;
+
+  function setActiveNav(targetId) {
     navLinks.forEach((link) => {
-      const isMatch = link.dataset.page === nextId;
+      const isMatch = link.dataset.page === targetId;
       link.classList.toggle('is-active', isMatch);
       if (isMatch) {
         link.setAttribute('aria-current', 'page');
@@ -27,32 +34,149 @@
         link.removeAttribute('aria-current');
       }
     });
+  }
+
+  function getCurrentSectionId() {
+    if (!pages.length) return 'home';
+    const reachedBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20;
+    if (reachedBottom) {
+      return pages[pages.length - 1].id;
+    }
+
+    const triggerLine = window.innerHeight * 0.32;
+    let activeId = pages[0].id;
+    for (const section of pages) {
+      if (section.getBoundingClientRect().top <= triggerLine) {
+        activeId = section.id;
+      }
+    }
+    return activeId;
+  }
+
+  function updateActiveNavOnScroll() {
+    scrollSpyTicking = false;
+    if (isProgrammaticScroll) return;
+    setActiveNav(getCurrentSectionId());
+  }
+
+  function scrollToSection(targetId, { updateHash = true, smooth = true } = {}) {
+    const resolvedId = pageAliases[targetId] || targetId;
+    const nextId = validPages.has(resolvedId) ? resolvedId : 'home';
+    const targetEl = document.getElementById(nextId);
+    if (!targetEl) return;
+
+    setActiveNav(nextId);
 
     if (updateHash && window.location.hash !== `#${nextId}`) {
       history.pushState(null, '', `#${nextId}`);
     }
 
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    cancelSmoothWheel();
+    const useSmooth = smooth && !prefersReducedMotion.matches;
+    isProgrammaticScroll = useSmooth;
+    if (programmaticTimer) {
+      clearTimeout(programmaticTimer);
+    }
+    if (useSmooth) {
+      programmaticTimer = setTimeout(() => {
+        isProgrammaticScroll = false;
+      }, 700);
+    }
+
+    targetEl.scrollIntoView({
+      behavior: useSmooth ? 'smooth' : 'auto',
+      block: 'start',
+    });
   }
+
+  /* 滑鼠滾輪平滑捲動（排除內層可捲動面板與減弱動態偏好） */
+  function findScrollableAncestor(target) {
+    let el = target instanceof Element ? target : null;
+    while (el && el !== document.body && el !== document.documentElement) {
+      const style = window.getComputedStyle(el);
+      const canScrollY = style.overflowY === 'auto' || style.overflowY === 'scroll';
+      if (canScrollY && el.scrollHeight > el.clientHeight) {
+        return el;
+      }
+      el = el.parentElement;
+    }
+    return null;
+  }
+
+  function stepSmoothWheel() {
+    wheelCurrentY += (wheelTargetY - wheelCurrentY) * 0.16;
+    if (Math.abs(wheelTargetY - wheelCurrentY) < 0.5) {
+      window.scrollTo({ top: wheelTargetY, behavior: 'instant' });
+      wheelRafId = null;
+      return;
+    }
+    window.scrollTo({ top: wheelCurrentY, behavior: 'instant' });
+    wheelRafId = requestAnimationFrame(stepSmoothWheel);
+  }
+
+  window.addEventListener(
+    'wheel',
+    (event) => {
+      if (prefersReducedMotion.matches || event.ctrlKey || event.metaKey) return;
+      if (findScrollableAncestor(event.target)) return;
+
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll <= 0) return;
+
+      let delta = event.deltaY;
+      if (event.deltaMode === 1) delta *= 32;
+      else if (event.deltaMode === 2) delta *= window.innerHeight;
+
+      if (delta === 0) return;
+      event.preventDefault();
+      isProgrammaticScroll = false;
+
+      if (!wheelRafId) {
+        wheelCurrentY = window.scrollY;
+        wheelTargetY = window.scrollY;
+      }
+      wheelTargetY = Math.max(0, Math.min(maxScroll, wheelTargetY + delta));
+
+      if (!wheelRafId) {
+        wheelRafId = requestAnimationFrame(stepSmoothWheel);
+      }
+    },
+    { passive: false }
+  );
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollSpyTicking) {
+        scrollSpyTicking = true;
+        requestAnimationFrame(updateActiveNavOnScroll);
+      }
+    },
+    { passive: true }
+  );
 
   pageTriggers.forEach((trigger) => {
     trigger.addEventListener('click', (event) => {
       const targetId = trigger.dataset.page;
-      if (!targetId || !validPages.has(targetId)) return;
+      if (!targetId) return;
       event.preventDefault();
-      showPage(targetId, true);
+      scrollToSection(targetId, { updateHash: true, smooth: true });
     });
   });
 
-  function syncFromHash() {
+  function syncFromHash(smooth = true) {
     const hashId = window.location.hash.replace(/^#/, '');
-    showPage(hashId || 'home', false);
+    if (!hashId) {
+      setActiveNav(getCurrentSectionId());
+      return;
+    }
+    scrollToSection(hashId, { updateHash: false, smooth });
   }
 
-  window.addEventListener('hashchange', syncFromHash);
-  window.addEventListener('popstate', syncFromHash);
+  window.addEventListener('hashchange', () => syncFromHash(true));
+  window.addEventListener('popstate', () => syncFromHash(true));
 
-  syncFromHash();
+  syncFromHash(false);
 
   /* 右側可開收音樂播放清單 & 左上角靜音控制 */
   const SYNTH_DURATION = 24;
@@ -90,6 +214,7 @@
   const trackTitleEl = document.getElementById('track-title');
   const trackStatusEl = document.getElementById('track-status');
   const playPauseBtn = document.getElementById('play-pause');
+  const playPauseCheckbox = document.getElementById('play-pause-checkbox');
   const prevBtn = document.getElementById('prev-track');
   const nextBtn = document.getElementById('next-track');
   const progressBar = document.getElementById('progress-bar');
@@ -449,12 +574,17 @@
       const track = tracks[currentIndex];
       trackTitleEl.textContent = track ? track.title : '無曲目';
       trackStatusEl.textContent = statusText;
-      playPauseBtn.textContent = isPlaying ? '⏸' : '▶';
+      if (playPauseCheckbox) {
+        playPauseCheckbox.checked = isPlaying;
+      } else {
+        playPauseBtn.textContent = isPlaying ? '⏸' : '▶';
+      }
       playPauseBtn.setAttribute('aria-label', isPlaying ? '暫停' : '播放');
       renderPlaylist();
     }
 
-    playPauseBtn.addEventListener('click', () => {
+    playPauseBtn.addEventListener('click', (event) => {
+      event.preventDefault();
       if (isPlaying) {
         stopPlayback('已暫停');
       } else {
