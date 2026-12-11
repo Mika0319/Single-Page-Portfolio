@@ -1025,6 +1025,7 @@ h2 {
 }
 
 /*作品集*/
+/*作品集（feature/A：柔和圓角與邊框高亮版）*/
 .works {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -1035,15 +1036,16 @@ h2 {
   display: flex;
   flex-direction: column;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
   overflow: hidden;
-  transition: transform .25s ease, box-shadow .25s ease
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease
 }
 
 .card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 28px rgba(105, 39, 66, .16)
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft), 0 12px 24px rgba(105, 39, 66, .14)
 }
 
 .thumb {
@@ -1052,34 +1054,35 @@ h2 {
   place-items: center;
   font-family: var(--serif);
   font-size: 24px;
+  letter-spacing: .04em;
   color: #fff
 }
 
 .t1 {
-  background: #C94A76
+  background: linear-gradient(135deg, #C94A76, #E3789C)
 }
 
 .t2 {
-  background: #9D5C89
+  background: linear-gradient(135deg, #8B4F78, #B87AA5)
 }
 
 .t3 {
-  background: #C27664
+  background: linear-gradient(135deg, #B86552, #DB917F)
 }
 
 .t4 {
-  background: #7D4E7A
+  background: linear-gradient(135deg, #6E426B, #9D6A99)
 }
 
 .card .body {
-  padding: 18px 20px 22px;
+  padding: 20px 22px 24px;
   display: flex;
   flex-direction: column;
   flex: 1
 }
 
 .card h3 {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-size: 18px
 }
 
